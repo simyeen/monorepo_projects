@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "name": "monorepo-projects",
+      "path": "."
+    },
+    {
+      "name": "firmware/bambam-esp32",
+      "path": "firmware/bambam-esp32"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "firmware/bambam-esp32": true
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "bun-setup-poc",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "next": "16.2.6",
+      "react": "19.2.6",
+      "react-dom": "19.2.6",
+      "@types/react": "19.2.15",
+      "@types/react-dom": "19.2.3",
+      "@types/node": "25.9.1",
+      "typescript": "6.0.3",
+      "@typescript/native-preview": "7.0.0-dev.20260527.2",
+      "@biomejs/biome": "2.4.16",
+      "@radix-ui/react-slot": "1.2.4",
+      "tailwindcss": "4.3.0",
+      "@tailwindcss/postcss": "4.3.0",
+      "zod": "4.4.3",
+      "class-variance-authority": "0.7.1",
+      "clsx": "2.1.1",
+      "ky": "2.0.2",
+      "@tanstack/react-query": "5.100.14",
+      "@tanstack/react-query-devtools": "5.100.14",
+      "consola": "3.4.2",
+      "tailwind-merge": "3.6.0",
+      "lefthook": "2.1.8",
+      "drizzle-orm": "0.36.4",
+      "drizzle-kit": "0.30.6",
+      "postgres": "3.4.5",
+      "server-only": "0.0.1",
+      "web-push": "3.6.7",
+      "@types/web-push": "3.6.4",
+      "recharts": "2.15.0"
+    }
+  },
+  "scripts": {
+    "dev": "bun --filter './apps/*' dev",
+    "build": "bun --filter './apps/*' build",
+    "start": "bun --filter './apps/*' start",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "deprecationcheck": "bun run scripts/check-ts-deprecations.ts",
+    "skill:add": "bun run .agents/skills/skill-add/scripts/add-project-skill.ts",
+    "skills:validate": "bun run .agents/skills/skill-add/scripts/validate-project-skills.ts",
+    "typecheck": "tsgo --noEmit -p tsconfig.json && bun --filter '*' typecheck",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native-preview": "catalog:",
+    "lefthook": "catalog:",
+    "typescript": "catalog:"
+  },
+  "trustedDependencies": [
+    "@biomejs/biome",
+    "sharp",
+    "unrs-resolver"
+  ]
+}

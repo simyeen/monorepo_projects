@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "@repo/shared/theme.css";
+@source "../../../../packages/shared/src/**/*.{ts,tsx}";
+@source "../../../../packages/kds/src/**/*.{ts,tsx}";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply m-0 min-h-dvh bg-surface text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}

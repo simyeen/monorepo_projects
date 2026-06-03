@@ -1,0 +1,9 @@
+.pio/
+.vscode/
+.pioenvs/
+.piolibdeps/
+build/
+*.bin
+*.elf
+*.hex
+src/secrets.h

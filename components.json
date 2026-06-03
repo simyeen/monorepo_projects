@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "apps/ax-ui/src/app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@repo/kds/components",
+    "ui": "@repo/kds/components/ui",
+    "hooks": "@repo/kds/hooks",
+    "utils": "@repo/kds/utils/cn",
+    "lib": "@repo/kds"
+  },
+  "iconLibrary": "lucide"
+}
