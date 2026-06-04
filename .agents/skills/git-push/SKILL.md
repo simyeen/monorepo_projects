@@ -38,9 +38,16 @@ message; never invent a scope or summary.
 6. Push to the current branch's upstream.
    - Detect branch: `git rev-parse --abbrev-ref HEAD`.
    - If upstream exists: `git push`.
-   - If no upstream: `git push -u origin <branch>`.
+   - If no upstream: prefer `branch.<name>.remote`; otherwise use the first remote from
+     `git remote` (commonly `origin`, but may be `origins`). Then run
+     `git push -u <remote> <branch>`.
    - Lefthook `pre-push` runs `bun run typecheck`, Biome, and the import-boundary check. If any
      fails, stop, surface the failure, and do not retry with `--no-verify`.
+   - If `git push` output includes a `pre-push` failure block, treat that as the primary cause
+     even when Git also prints auth/repository errors in the same output.
+   - After a hook failure, run the failing command directly (for this repo: `bun run typecheck`,
+     `bunx biome check .`, `bun run scripts/sync-biome-app-imports.ts --check`) and fix it before
+     re-running `git push`.
 7. Report the result.
    - Show the final commit subject, short SHA (`git rev-parse --short HEAD`), branch, and
      remote URL line from the push output.
@@ -65,7 +72,7 @@ Use the smallest accurate type. Pick one:
 
 Scope is optional but preferred. Derive scope from the changed paths:
 
-- `apps/ax-ui/**` → `ax-ui`
+- `apps/bambam-web/**` → `bambam-web`
 - `packages/shared/**` → `shared`
 - `packages/kds/**` → `kds`
 - `docs/**` → `docs`
@@ -86,15 +93,15 @@ Scope is optional but preferred. Derive scope from the changed paths:
 ## Examples
 
 ```
-feat(ax-ui): add post list pagination
+feat(bambam-web): add sensor feed pagination
 fix(shared): handle 204 responses in api client
 docs(docs): add 06-frontend rule set
 refactor(kds): split button variants into cva config
 build(repo): bump next to 16.2.6 via catalog
 chore(agents): add git-push skill
-feat(ax-ui)!: replace post id with slug
+feat(bambam-web)!: replace reading id with slug
 
-BREAKING CHANGE: post detail routes now use slug instead of numeric id.
+BREAKING CHANGE: reading detail routes now use slug instead of numeric id.
 ```
 
 ## Guardrails
