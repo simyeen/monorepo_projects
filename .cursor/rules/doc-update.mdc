@@ -1,0 +1,12 @@
+---
+description: "Audit, refresh, and compact project documentation against the live repository. Use when the user invokes /doc-update, asks to update existing docs, remove legacy or stale documentation, sync docs with current files, or compact overly long AI-facing guidance to only what future agents need."
+globs: ""
+alwaysApply: false
+---
+
+# Doc Update
+
+Canonical workflow: `.agents/skills/doc-update/SKILL.md`.
+
+Audit live repo state, remove stale documentation, compact long AI guidance, and run `bun run skills:validate`.
+

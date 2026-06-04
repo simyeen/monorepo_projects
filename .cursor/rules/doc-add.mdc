@@ -1,0 +1,12 @@
+---
+description: "Add durable AI-facing project documentation from a user-provided note. Use when the user invokes /doc-add or asks to record new guidance, corrected assumptions, setup quirks, local conventions, gotchas, ownership notes, or future-agent context in the nearest appropriate AGENTS.md or docs file."
+globs: ""
+alwaysApply: false
+---
+
+# Doc Add
+
+Canonical workflow: `.agents/skills/doc-add/SKILL.md`.
+
+Write durable AI-facing notes to the nearest relevant `AGENTS.md`; use `docs/` only for user-facing project docs and playbooks.
+

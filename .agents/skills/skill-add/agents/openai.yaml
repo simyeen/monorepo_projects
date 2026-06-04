@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Add"
+  short_description: "Create project AI skills fast"
+  default_prompt: "Use $skill-add to create a project skill for Codex, Claude, Cursor, and Copilot."

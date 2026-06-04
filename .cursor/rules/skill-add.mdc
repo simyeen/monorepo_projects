@@ -1,0 +1,14 @@
+---
+description: "Create project-local AI skills and matching tool instructions in one pass. Use when the user asks for /skill-add, to add a reusable project skill, or to scaffold guidance for Codex, Claude, Cursor, GitHub Copilot, and similar repo-aware coding agents with YAML validation."
+globs: ""
+alwaysApply: false
+---
+
+# Skill Add
+
+Canonical workflow: `.agents/skills/skill-add/SKILL.md`.
+
+Run `bun run skill:add <skill-name> "<trigger description>"`, then `bun run skills:validate`.
+
+Always quote `description` in `SKILL.md` frontmatter.
+
