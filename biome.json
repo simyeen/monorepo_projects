@@ -141,7 +141,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["bambam-web", "**/apps/**"],
+                    "group": ["bambam-web", "macro-check", "**/apps/**"],
                     "message": "libs는 apps를 import 금지. apps는 진입점(엔트리)이며 라이브러리로 재사용불가. 새 앱추가시 이 group에 앱이름 append."
                   }
                 ]

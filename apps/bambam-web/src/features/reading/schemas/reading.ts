@@ -21,7 +21,7 @@ export const readingSchema = z.object({
 export type Reading = z.infer<typeof readingSchema>;
 
 /** 히스토리 범위는 한정된 enum으로만 받아 임의 SQL 시간 범위 주입을 차단. */
-export const readingRangeSchema = z.enum(["1h", "24h", "7d"]).default("24h");
+export const readingRangeSchema = z.enum(["30s", "1h", "24h", "7d"]).default("24h");
 export type ReadingRange = z.infer<typeof readingRangeSchema>;
 
 export const readingListResponseSchema = z.object({

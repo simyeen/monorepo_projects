@@ -1,0 +1,33 @@
+{
+  "name": "macro-check",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start",
+    "lint": "biome check .",
+    "typecheck": "tsgo --noEmit -p tsconfig.json",
+    "check:cli": "bun run scripts/run-check.ts",
+    "playwright:install": "bun --bun playwright install chromium"
+  },
+  "dependencies": {
+    "@repo/shared": "workspace:*",
+    "next": "catalog:",
+    "playwright": "catalog:",
+    "playwright-extra": "catalog:",
+    "puppeteer-extra-plugin-stealth": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native-preview": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

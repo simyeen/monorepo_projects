@@ -26,4 +26,6 @@
 
 ## History
 
+- 2026-06-05 — `HTTPClient::begin` 는 `Client&` 다형 참조를 받지 않고 `WiFiClient&`/`WiFiClientSecure&` 오버로드를 직접 써야 빌드된다.
+  Why: 추상 `Client&` 로 분기하면 컴파일 에러가 나서 전송 루프가 동작하지 않는다.
 - 2026-06-03 — 초기 스캐폴딩. 펌웨어 본문은 다음 작업에서 추가.
